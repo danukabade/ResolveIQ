@@ -16,3 +16,6 @@ __pycache__/
 
 # Logs
 *.log
+# Additional exclusions
+venv/
+.pytest_cache/
