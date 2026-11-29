@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16
+    container_name: resolveiq-db
+    environment:
+      POSTGRES_USER: resolveiq
+      POSTGRES_PASSWORD: resolveiq_dev_password
+      POSTGRES_DB: resolveiq_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - resolveiq_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resolveiq -d resolveiq_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    container_name: resolveiq-api
+    environment:
+      APP_NAME: Enterprise AI IT Support Copilot
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql+psycopg2://resolveiq:resolveiq_dev_password@db:5432/resolveiq_db
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+volumes:
+  resolveiq_postgres_data:
