@@ -9,3 +9,4 @@ pwdlib[argon2]
 pytest
 httpx
 ruff
+PyJWT==2.15.1

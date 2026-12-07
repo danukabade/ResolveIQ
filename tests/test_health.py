@@ -13,8 +13,9 @@ def test_health_check():
 
     assert response.json() == {
         "status": "healthy",
-        "service": "Enterprise AI IT Support Copilot"
+        "service": "Enterprise AI IT Support Copilot",
     }
+
 
 def test_root_endpoint():
 

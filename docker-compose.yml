@@ -23,6 +23,8 @@ services:
       APP_NAME: Enterprise AI IT Support Copilot
       ENVIRONMENT: development
       DATABASE_URL: postgresql+psycopg2://resolveiq:resolveiq_dev_password@db:5432/resolveiq_db
+      JWT_SECRET_KEY: 665a2d4ccc694993d6881c9093c804f850104fe4894006ef5afd7e5fcaa64f62
+
     ports:
       - "8000:8000"
     depends_on:
